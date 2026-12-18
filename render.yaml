@@ -1,0 +1,15 @@
+# Render Blueprint: one free Python web service that serves the API and the pre-built UI (frontend/dist).
+# No build step is needed because frontend/dist is committed to the repo.
+services:
+  - type: web
+    name: campaign-budget-agent
+    runtime: python
+    plan: free
+    buildCommand: echo "nothing to build (frontend/dist is committed)"
+    startCommand: python code/api/server.py --host 0.0.0.0
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: READ_ONLY
+        value: "1"

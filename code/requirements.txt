@@ -1,0 +1,2 @@
+# The agent and evaluator use only the Python 3.9+ standard library (sqlite3, csv, json, re).
+# No third-party packages are required.
